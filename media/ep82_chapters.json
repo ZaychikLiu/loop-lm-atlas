@@ -1,0 +1,270 @@
+{
+  "totalDuration": 239.743,
+  "chapters": [
+    {
+      "id": 1,
+      "badge": "01 / 05",
+      "short": "终结 Pre-Norm 稀释",
+      "title": "《Attention Residuals 回忆录》：为什么十年不变的残差连接也该升级了？",
+      "audioFile": "./media/ep82_seg_01.mp3",
+      "start": 0.0,
+      "duration": 44.747,
+      "lines": [
+        {
+          "text": "欢迎来到本赛道最后一集 EP.82！",
+          "start": 0.0,
+          "end": 3.539
+        },
+        {
+          "text": "今天我们精读苏剑林先生在 2026 年 3 月 19 日发表于科学空间的《Attention Residuals 回忆录》。",
+          "start": 3.539,
+          "end": 11.026
+        },
+        {
+          "text": "自 2015 年 ResNet 以来，几乎所有大模型都在用固定权重为 1 的残差累加，",
+          "start": 11.026,
+          "end": 16.868
+        },
+        {
+          "text": "但苏剑林在回忆录里一针见血地指出：Pre-Norm 架构下，隐状态模长会随层数按根号 l 增长。",
+          "start": 16.868,
+          "end": 24.299
+        },
+        {
+          "text": "这导致越往深处走，每一层辛苦算出的新特征就被前面堆积如山的历史状态严重「稀释」。",
+          "start": 24.299,
+          "end": 31.507
+        },
+        {
+          "text": "于是 Kimi 团队跳出了 Pre-Norm 和 Post-Norm 的老套内斗，选择了一条更彻底的路：",
+          "start": 31.506,
+          "end": 37.48
+        },
+        {
+          "text": "直接把序列维度上的 Softmax 注意力搬到深度轴上，用动态加权替代死板的残差加法！",
+          "start": 37.48,
+          "end": 44.747
+        }
+      ],
+      "fullScript": "欢迎来到本赛道最后一集 EP.82！今天我们精读苏剑林先生在 2026 年 3 月 19 日发表于科学空间的《Attention Residuals 回忆录》。自 2015 年 ResNet 以来，几乎所有大模型都在用固定权重为 1 的残差累加，但苏剑林在回忆录里一针见血地指出：Pre-Norm 架构下，隐状态模长会随层数按根号 l 增长。这导致越往深处走，每一层辛苦算出的新特征就被前面堆积如山的历史状态严重「稀释」。于是 Kimi 团队跳出了 Pre-Norm 和 Post-Norm 的老套内斗，选择了一条更彻底的路：直接把序列维度上的 Softmax 注意力搬到深度轴上，用动态加权替代死板的残差加法！"
+    },
+    {
+      "id": 2,
+      "badge": "02 / 05",
+      "short": "均匀等价与 Block 降维",
+      "title": "数学之美与工程降维：为什么旧模型能零震荡切换，又为什么要分 Block？",
+      "audioFile": "./media/ep82_seg_02.mp3",
+      "start": 45.197,
+      "duration": 51.477,
+      "lines": [
+        {
+          "text": "AttnRes 有两个极其漂亮的数学与工程性质。先看数学：当深度查询向量 w_l 初始化为零时，",
+          "start": 0.0,
+          "end": 8.27
+        },
+        {
+          "text": "Softmax 输出均匀权重 l 分之一。",
+          "start": 8.27,
+          "end": 11.498
+        },
+        {
+          "text": "表面看这比标准残差多乘了一个 l 分之一，但别忘了下一层一上来就会做对正标量严格不变的 RMSNorm，",
+          "start": 11.498,
+          "end": 19.497
+        },
+        {
+          "text": "所以标准 Pre-Norm 竟然在数学上精确等价于零初始化的 Uniform AttnRes！",
+          "start": 19.497,
+          "end": 25.622
+        },
+        {
+          "text": "这意味着哪怕一个预训练到一半的常规模型，也可以几乎零震荡地中途切换到 AttnRes 继续训练。",
+          "start": 25.623,
+          "end": 33.417
+        },
+        {
+          "text": "再看工程：全量 AttnRes 需要保存全部历史层输出并带来平方级跨层访存，会打碎大模型分布式重计算；",
+          "start": 33.417,
+          "end": 42.121
+        },
+        {
+          "text": "于是团队提出 Block AttnRes，在块内恢复常规累加、只在约 8 个块之间做注意力，",
+          "start": 42.121,
+          "end": 48.699
+        },
+        {
+          "text": "把访存从 L 平方压到了 N 平方！",
+          "start": 48.699,
+          "end": 51.477
+        }
+      ],
+      "fullScript": "AttnRes 有两个极其漂亮的数学与工程性质。先看数学：当深度查询向量 w_l 初始化为零时，Softmax 输出均匀权重 l 分之一。表面看这比标准残差多乘了一个 l 分之一，但别忘了下一层一上来就会做对正标量严格不变的 RMSNorm，所以标准 Pre-Norm 竟然在数学上精确等价于零初始化的 Uniform AttnRes！这意味着哪怕一个预训练到一半的常规模型，也可以几乎零震荡地中途切换到 AttnRes 继续训练。再看工程：全量 AttnRes 需要保存全部历史层输出并带来平方级跨层访存，会打碎大模型分布式重计算；于是团队提出 Block AttnRes，在块内恢复常规累加、只在约 8 个块之间做注意力，把访存从 L 平方压到了 N 平方！"
+    },
+    {
+      "id": 3,
+      "badge": "03 / 05",
+      "short": "工业踩坑与 Loop 协同",
+      "title": "从构想到主线的真实排雷：Key-Value 错配、深度黑洞与 Loop 协同",
+      "audioFile": "./media/ep82_seg_03.mp3",
+      "start": 97.124,
+      "duration": 47.039,
+      "lines": [
+        {
+          "text": "回忆录和随后半年社区的复现也留下了非常宝贵的排雷账本。",
+          "start": 0.0,
+          "end": 4.724
+        },
+        {
+          "text": "比如在 Block AttnRes 里，",
+          "start": 4.724,
+          "end": 6.734
+        },
+        {
+          "text": "如果只对 Key 做 RMSNorm 而直接把未归一化的块累加和当成 Value，",
+          "start": 6.734,
+          "end": 12.239
+        },
+        {
+          "text": "不同块的模长差异就会引发严重的 Key-Value 尺度错配，导致特定层 RMS 突然起飞；",
+          "start": 12.239,
+          "end": 18.809
+        },
+        {
+          "text": "另外深度 Softmax 也会诱发把权重倾泻到初始层的「深度黑洞」，",
+          "start": 18.809,
+          "end": 23.637
+        },
+        {
+          "text": "后来被 OASIS 用 Softmax1 化解。",
+          "start": 23.637,
+          "end": 26.53
+        },
+        {
+          "text": "还要理清一个关键定位：AttnRes 本身搭建的是跨层快捷路由，并不增加单次前向的顺序计算步数，",
+          "start": 26.53,
+          "end": 34.395
+        },
+        {
+          "text": "所以它不能替代 Loop；",
+          "start": 34.395,
+          "end": 36.449
+        },
+        {
+          "text": "相反，当 Loop 把计算拉深到几十上百步时，",
+          "start": 36.449,
+          "end": 40.072
+        },
+        {
+          "text": "AttnRes 恰好成了 Inkling 2、ARLoop 和 InfiLoop 防止状态遗忘的最佳底座！",
+          "start": 40.072,
+          "end": 47.039
+        }
+      ],
+      "fullScript": "回忆录和随后半年社区的复现也留下了非常宝贵的排雷账本。比如在 Block AttnRes 里，如果只对 Key 做 RMSNorm 而直接把未归一化的块累加和当成 Value，不同块的模长差异就会引发严重的 Key-Value 尺度错配，导致特定层 RMS 突然起飞；另外深度 Softmax 也会诱发把权重倾泻到初始层的「深度黑洞」，后来被 OASIS 用 Softmax1 化解。还要理清一个关键定位：AttnRes 本身搭建的是跨层快捷路由，并不增加单次前向的顺序计算步数，所以它不能替代 Loop；相反，当 Loop 把计算拉深到几十上百步时，AttnRes 恰好成了 Inkling 2、ARLoop 和 InfiLoop 防止状态遗忘的最佳底座！"
+    },
+    {
+      "id": 4,
+      "badge": "04 / 05",
+      "short": "全景对比与深刻自省",
+      "title": "全景对照表与苏剑林的工程哲思：想法「毫无新意」，难在规模化闭环",
+      "audioFile": "./media/ep82_seg_04.mp3",
+      "start": 144.614,
+      "duration": 45.752,
+      "lines": [
+        {
+          "text": "对照这张表可以一眼看清 Pre-Norm、固定加权、mHC 和两代 AttnRes 的格局：",
+          "start": 0.0,
+          "end": 6.348
+        },
+        {
+          "text": "mHC 与 AttnRes 概念上同属跨层连接家族，强行叠加反而容易冗余。",
+          "start": 6.348,
+          "end": 12.563
+        },
+        {
+          "text": "苏剑林在回忆录里有一句特别坦诚的反思：如果只看「沿深度做注意力」这个概念，它其实「毫无新意」，",
+          "start": 12.563,
+          "end": 19.43
+        },
+        {
+          "text": "以前早就有 DenseFormer 之类的相关探索。",
+          "start": 19.43,
+          "end": 22.191
+        },
+        {
+          "text": "真正的科学和工程壁垒在于：你能不能把它做成真正足够强、",
+          "start": 22.191,
+          "end": 26.826
+        },
+        {
+          "text": "能在千卡规模和严苛推理效率预算下正面替代 Residuals 的基础设施。",
+          "start": 26.826,
+          "end": 33.268
+        },
+        {
+          "text": "从 Kimi 内部 48B 与 1.4T Token 预训练，",
+          "start": 33.268,
+          "end": 37.002
+        },
+        {
+          "text": "到 2.8T 参数的 Kimi K3，再到 SANA-Video 2.0 和 Inkling 2，Block AttnRes 用硬核结果给出了回答。",
+          "start": 37.002,
+          "end": 45.752
+        }
+      ],
+      "fullScript": "对照这张表可以一眼看清 Pre-Norm、固定加权、mHC 和两代 AttnRes 的格局：mHC 与 AttnRes 概念上同属跨层连接家族，强行叠加反而容易冗余。苏剑林在回忆录里有一句特别坦诚的反思：如果只看「沿深度做注意力」这个概念，它其实「毫无新意」，以前早就有 DenseFormer 之类的相关探索。真正的科学和工程壁垒在于：你能不能把它做成真正足够强、能在千卡规模和严苛推理效率预算下正面替代 Residuals 的基础设施。从 Kimi 内部 48B 与 1.4T Token 预训练，到 2.8T 参数的 Kimi K3，再到 SANA-Video 2.0 和 Inkling 2，Block AttnRes 用硬核结果给出了回答。"
+    },
+    {
+      "id": 5,
+      "badge": "05 / 05",
+      "short": "赛道九四集总收官",
+      "title": "本集与 Track 09 总收官：从端侧开源到 750B 旗舰的架构拼图已经闭合！",
+      "audioFile": "./media/ep82_seg_05.mp3",
+      "start": 190.816,
+      "duration": 48.927,
+      "lines": [
+        {
+          "text": "用一句话记住 EP.82《Attention Residuals 回忆录》：",
+          "start": 0.0,
+          "end": 4.044
+        },
+        {
+          "text": "用带 Key 归一化的深度 Softmax 终结 Pre-Norm 稀释，",
+          "start": 4.044,
+          "end": 8.005
+        },
+        {
+          "text": "靠 Block 化降到 N 平方访存，靠零初始化实现与标准 Pre-Norm 的无缝衔接。",
+          "start": 8.005,
+          "end": 13.993
+        },
+        {
+          "text": "到这里，Track 09《工业发布与核心技术博客》的四集也就全部讲完了。",
+          "start": 13.993,
+          "end": 19.296
+        },
+        {
+          "text": "从 EP.79 塞进 32GB 笔记本的 Inkling 2 Mini 与 Varloop，",
+          "start": 19.296,
+          "end": 24.054
+        },
+        {
+          "text": "到 EP.80 Goodfire 用 Coda Lens 看清跨轮读取「未来层」，",
+          "start": 24.054,
+          "end": 28.838
+        },
+        {
+          "text": "再到 EP.81 智谱将 750B GLM-5 基座改造成 28 层循环 2 轮的 GLM-5.4，最后回到 EP.82 的 AttnRes 残差底座。",
+          "start": 28.838,
+          "end": 40.305
+        },
+        {
+          "text": "希望这四集能帮你把学术界精巧的 Loop 论文，和 2026 年底工业界最真实的系统取舍彻底贯通，感谢收看！",
+          "start": 40.305,
+          "end": 48.927
+        }
+      ],
+      "fullScript": "用一句话记住 EP.82《Attention Residuals 回忆录》：用带 Key 归一化的深度 Softmax 终结 Pre-Norm 稀释，靠 Block 化降到 N 平方访存，靠零初始化实现与标准 Pre-Norm 的无缝衔接。到这里，Track 09《工业发布与核心技术博客》的四集也就全部讲完了。从 EP.79 塞进 32GB 笔记本的 Inkling 2 Mini 与 Varloop，到 EP.80 Goodfire 用 Coda Lens 看清跨轮读取「未来层」，再到 EP.81 智谱将 750B GLM-5 基座改造成 28 层循环 2 轮的 GLM-5.4，最后回到 EP.82 的 AttnRes 残差底座。希望这四集能帮你把学术界精巧的 Loop 论文，和 2026 年底工业界最真实的系统取舍彻底贯通，感谢收看！"
+    }
+  ]
+}

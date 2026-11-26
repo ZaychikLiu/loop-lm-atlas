@@ -1,0 +1,290 @@
+{
+  "totalDuration": 241.126,
+  "chapters": [
+    {
+      "id": 1,
+      "badge": "01 / 05",
+      "short": "对比 Loop-μP & DeepNorm",
+      "title": "同样研究循环深度缩放：DeepLoop 与 Loop-μP 有何不同？",
+      "audioFile": "./media/ep08_seg_01.mp3",
+      "start": 0.0,
+      "duration": 48.022,
+      "lines": [
+        {
+          "text": "欢迎来到 Loop 架构系列第八集！前两集看了 384 层的 Loop-μP 和 20B 的 Loopie，",
+          "start": 0.0,
+          "end": 7.078
+        },
+        {
+          "text": "今天我们拆解同期关注度极高的《DeepLoop: Depth Scaling for Looped Transformers》。",
+          "start": 7.078,
+          "end": 12.749
+        },
+        {
+          "text": "这篇论文由普林斯顿与 UCLA 团队包括 Yifan Zhang 等人完成。",
+          "start": 12.749,
+          "end": 17.453
+        },
+        {
+          "text": "它和基于 Pre-Norm 的 Loop-μP 不同，",
+          "start": 17.453,
+          "end": 20.295
+        },
+        {
+          "text": "选择从经典的 Post-LN DeepNorm 架构入手做数学推广。",
+          "start": 20.295,
+          "end": 24.749
+        },
+        {
+          "text": "核心数学洞察一脉相承：非共享层各自更新，而循环层的一份更新会在反向时聚合同个块所有访问的梯度，",
+          "start": 24.749,
+          "end": 33.585
+        },
+        {
+          "text": "又在下一次前向被同一份权重连续读取。",
+          "start": 33.585,
+          "end": 36.857
+        },
+        {
+          "text": "作者引入访问对齐系数推导出一阶微扰界，得出核心定理：随着循环次数增长，",
+          "start": 36.856,
+          "end": 43.264
+        },
+        {
+          "text": "DeepNorm 原本 1/4 的缩放指数必须翻倍提高到 1/2！",
+          "start": 43.264,
+          "end": 48.022
+        }
+      ],
+      "fullScript": "欢迎来到 Loop 架构系列第八集！前两集看了 384 层的 Loop-μP 和 20B 的 Loopie，今天我们拆解同期关注度极高的《DeepLoop: Depth Scaling for Looped Transformers》。这篇论文由普林斯顿与 UCLA 团队包括 Yifan Zhang 等人完成。它和基于 Pre-Norm 的 Loop-μP 不同，选择从经典的 Post-LN DeepNorm 架构入手做数学推广。核心数学洞察一脉相承：非共享层各自更新，而循环层的一份更新会在反向时聚合同个块所有访问的梯度，又在下一次前向被同一份权重连续读取。作者引入访问对齐系数推导出一阶微扰界，得出核心定理：随着循环次数增长，DeepNorm 原本 1/4 的缩放指数必须翻倍提高到 1/2！"
+    },
+    {
+      "id": 2,
+      "badge": "02 / 05",
+      "short": "Post-LN 指数翻倍",
+      "title": "内部结构解析：alpha=(2N)^1/2 与 beta=(8N)^-1/2",
+      "audioFile": "./media/ep08_seg_02.mp3",
+      "start": 48.472,
+      "duration": 42.09,
+      "lines": [
+        {
+          "text": "来看 DeepLoop 改在网络的哪些地方。如果总展开深度等于物理层数乘以循环轮数，记为 N。",
+          "start": 0.0,
+          "end": 7.417
+        },
+        {
+          "text": "在每一个 Post-LN Transformer 块的残差合并处，",
+          "start": 7.417,
+          "end": 10.58
+        },
+        {
+          "text": "主干乘上放大系数 alpha 等于 2N 的 1/2 次方；同时把子层投影权重初始化乘上缩小系数 beta，",
+          "start": 10.58,
+          "end": 18.477
+        },
+        {
+          "text": "等于 8N 的负 1/2 次方。",
+          "start": 18.477,
+          "end": 20.583
+        },
+        {
+          "text": "相比原版 DeepNorm 的 1/4 次方，1/2 次方把每轮残差分支压得更小、主干保持得更稳，",
+          "start": 20.583,
+          "end": 27.648
+        },
+        {
+          "text": "防止循环多层后更新量二次放大。",
+          "start": 27.648,
+          "end": 30.536
+        },
+        {
+          "text": "并且作者保留了输入输出词表绑定以及 Embedding 处的 RMSNorm；",
+          "start": 30.537,
+          "end": 35.927
+        },
+        {
+          "text": "当循环次数 R 等于 1 退化为非循环模型时，它与标准基线几乎零差异打平。",
+          "start": 35.927,
+          "end": 42.09
+        }
+      ],
+      "fullScript": "来看 DeepLoop 改在网络的哪些地方。如果总展开深度等于物理层数乘以循环轮数，记为 N。在每一个 Post-LN Transformer 块的残差合并处，主干乘上放大系数 alpha 等于 2N 的 1/2 次方；同时把子层投影权重初始化乘上缩小系数 beta，等于 8N 的负 1/2 次方。相比原版 DeepNorm 的 1/4 次方，1/2 次方把每轮残差分支压得更小、主干保持得更稳，防止循环多层后更新量二次放大。并且作者保留了输入输出词表绑定以及 Embedding 处的 RMSNorm；当循环次数 R 等于 1 退化为非循环模型时，它与标准基线几乎零差异打平。"
+    },
+    {
+      "id": 3,
+      "badge": "03 / 05",
+      "short": "Pre-LN 公平对照核查",
+      "title": "关键基线核查：DeepLoop 与标准 Pre-LN 的公平对照结果",
+      "audioFile": "./media/ep08_seg_03.mp3",
+      "start": 91.013,
+      "duration": 49.784,
+      "lines": [
+        {
+          "text": "由于论文早期版本公布时，社区研究者普遍最关心一个问题：",
+          "start": 0.0,
+          "end": 4.541
+        },
+        {
+          "text": "Post-LN 体系下的 DeepLoop 究竟有没有在同骨干下与工业界常用的 Pre-Norm 做公平对比？",
+          "start": 4.541,
+          "end": 11.461
+        },
+        {
+          "text": "我们直接核查当前版本的 arXiv 论文源码（2607.13491）可以确认：",
+          "start": 11.461,
+          "end": 17.549
+        },
+        {
+          "text": "正式论文的 Table 1 和 Table 2 已经明确补充了同骨干、",
+          "start": 17.549,
+          "end": 21.852
+        },
+        {
+          "text": "同输入归一化的标准 Pre-LN 对照组。",
+          "start": 21.852,
+          "end": 24.704
+        },
+        {
+          "text": "具体数据对比非常清晰：当循环次数 R 等于 1、不启用循环时，",
+          "start": 24.705,
+          "end": 29.982
+        },
+        {
+          "text": "DeepLoop 与 Pre-LN 的验证损失仅差 0.0004，起点完全公平对齐。",
+          "start": 29.982,
+          "end": 35.862
+        },
+        {
+          "text": "而一旦开启 R 等于 3、5、7 的循环深度，",
+          "start": 35.861,
+          "end": 39.607
+        },
+        {
+          "text": "DeepLoop 在 GPT-2 Small 与 Medium 两个规模上确实稳稳胜出了标准 Pre-LN，",
+          "start": 39.607,
+          "end": 46.043
+        },
+        {
+          "text": "不过实验目前仍限于单种子和 500 亿 Token 规模。",
+          "start": 46.043,
+          "end": 49.784
+        }
+      ],
+      "fullScript": "由于论文早期版本公布时，社区研究者普遍最关心一个问题：Post-LN 体系下的 DeepLoop 究竟有没有在同骨干下与工业界常用的 Pre-Norm 做公平对比？我们直接核查当前版本的 arXiv 论文源码（2607.13491）可以确认：正式论文的 Table 1 和 Table 2 已经明确补充了同骨干、同输入归一化的标准 Pre-LN 对照组。具体数据对比非常清晰：当循环次数 R 等于 1、不启用循环时，DeepLoop 与 Pre-LN 的验证损失仅差 0.0004，起点完全公平对齐。而一旦开启 R 等于 3、5、7 的循环深度，DeepLoop 在 GPT-2 Small 与 Medium 两个规模上确实稳稳胜出了标准 Pre-LN，不过实验目前仍限于单种子和 500 亿 Token 规模。"
+    },
+    {
+      "id": 4,
+      "badge": "04 / 05",
+      "short": "GPT-2 & ARC-AGI实测",
+      "title": "真实论文指标与局限性：FineWeb 50BT 与 ARC-AGI-1",
+      "audioFile": "./media/ep08_seg_04.mp3",
+      "start": 141.246,
+      "duration": 53.011,
+      "lines": [
+        {
+          "text": "来看原论文的具体实验数字：在 FineWeb-Edu 500 亿 Token 预训练上，",
+          "start": 0.0,
+          "end": 4.888
+        },
+        {
+          "text": "GPT-2 Small 循环 7 轮时验证集损失从 Pre-LN 的 2.7700 降到 2.7514。",
+          "start": 4.888,
+          "end": 12.269
+        },
+        {
+          "text": "在规模大一倍的 GPT-2 Medium 上，8 项下游零样本任务平均准确率从 52.95% 提升到 53.88%，",
+          "start": 12.269,
+          "end": 21.224
+        },
+        {
+          "text": "其中 WinoGrande 提升了 1.74 个百分点。",
+          "start": 21.224,
+          "end": 24.734
+        },
+        {
+          "text": "更有说服力的反而是非 GPT 类的推理架构测试：",
+          "start": 24.734,
+          "end": 28.371
+        },
+        {
+          "text": "作者把 DeepLoop 直接套进 Hierarchical Reasoning Model 跑 ARC-AGI-1 的 400 道视觉逻辑谜题，",
+          "start": 28.371,
+          "end": 35.395
+        },
+        {
+          "text": "结果单次预测准确率从 31.50% 大幅跃升到 35.50%，",
+          "start": 35.395,
+          "end": 40.682
+        },
+        {
+          "text": "官方 2 次投票指标从 36.50% 涨到 39.75%！不过局限也很清晰：",
+          "start": 40.682,
+          "end": 47.784
+        },
+        {
+          "text": "GPT-2 实验仍属单种子中小尺度，百亿大模型尚未验证。",
+          "start": 47.784,
+          "end": 53.011
+        }
+      ],
+      "fullScript": "来看原论文的具体实验数字：在 FineWeb-Edu 500 亿 Token 预训练上，GPT-2 Small 循环 7 轮时验证集损失从 Pre-LN 的 2.7700 降到 2.7514。在规模大一倍的 GPT-2 Medium 上，8 项下游零样本任务平均准确率从 52.95% 提升到 53.88%，其中 WinoGrande 提升了 1.74 个百分点。更有说服力的反而是非 GPT 类的推理架构测试：作者把 DeepLoop 直接套进 Hierarchical Reasoning Model 跑 ARC-AGI-1 的 400 道视觉逻辑谜题，结果单次预测准确率从 31.50% 大幅跃升到 35.50%，官方 2 次投票指标从 36.50% 涨到 39.75%！不过局限也很清晰：GPT-2 实验仍属单种子中小尺度，百亿大模型尚未验证。"
+    },
+    {
+      "id": 5,
+      "badge": "05 / 05",
+      "short": "对比表 & 引出 SMELT",
+      "title": "本集小结：残差缩放双雄对照与 MoE 严格三对齐时代",
+      "audioFile": "./media/ep08_seg_05.mp3",
+      "start": 194.707,
+      "duration": 46.419,
+      "lines": [
+        {
+          "text": "对比 EP.06 Loop-μP 和 EP.08 DeepLoop 非常清晰：",
+          "start": 0.0,
+          "end": 4.746
+        },
+        {
+          "text": "前者立足 Pre-Norm 无限宽理论解决跨循环轮数的超参迁移，更贴合当前主流 LLM 基础设施；",
+          "start": 4.746,
+          "end": 12.734
+        },
+        {
+          "text": "后者则是 Post-LN DeepNorm 在循环模型下的严谨补丁，",
+          "start": 12.734,
+          "end": 17.003
+        },
+        {
+          "text": "在 HRM 这类分层推理网络里效果立竿见影。",
+          "start": 17.003,
+          "end": 20.835
+        },
+        {
+          "text": "不过，不论 Ouro、Loop-μP 还是 DeepLoop，",
+          "start": 20.835,
+          "end": 24.551
+        },
+        {
+          "text": "很多时候为了多循环几轮往往会让算力或 KV Cache 对不齐，导致总被挑刺「赢在算力没对齐」。",
+          "start": 24.551,
+          "end": 32.09
+        },
+        {
+          "text": "下一步怎么做到「参数、单 Token FLOPs、",
+          "start": 32.09,
+          "end": 35.104
+        },
+        {
+          "text": "KV Cache 显存」全部严格相等还能大省 18% 训练算力？",
+          "start": 35.104,
+          "end": 39.675
+        },
+        {
+          "text": "下一集 EP.09 我们看清华与 Seed 团队在 54B 规模交出的满分答卷《SMELT》！",
+          "start": 39.675,
+          "end": 46.419
+        }
+      ],
+      "fullScript": "对比 EP.06 Loop-μP 和 EP.08 DeepLoop 非常清晰：前者立足 Pre-Norm 无限宽理论解决跨循环轮数的超参迁移，更贴合当前主流 LLM 基础设施；后者则是 Post-LN DeepNorm 在循环模型下的严谨补丁，在 HRM 这类分层推理网络里效果立竿见影。不过，不论 Ouro、Loop-μP 还是 DeepLoop，很多时候为了多循环几轮往往会让算力或 KV Cache 对不齐，导致总被挑刺「赢在算力没对齐」。下一步怎么做到「参数、单 Token FLOPs、KV Cache 显存」全部严格相等还能大省 18% 训练算力？下一集 EP.09 我们看清华与 Seed 团队在 54B 规模交出的满分答卷《SMELT》！"
+    }
+  ]
+}

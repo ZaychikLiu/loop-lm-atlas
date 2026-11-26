@@ -1,0 +1,155 @@
+{
+  "totalDuration": 166.216,
+  "chapters": [
+    {
+      "id": 1,
+      "badge": "01 / 05",
+      "title": "痛点引入：RNN 与标准 Transformer 的两难",
+      "audioFile": "./media/seg_01.mp3",
+      "start": 0.0,
+      "duration": 29.604,
+      "lines": [
+        {
+          "text": "欢迎来到 Loop 架构系列第一集，今天我们专门拆解 2018 年的奠基之作：Universal Transformers。",
+          "start": 0.0,
+          "end": 8.132
+        },
+        {
+          "text": "早期 RNN 像逐字读书，虽然能靠循环反复推导，却必须排队串行、训练极慢；",
+          "start": 8.132,
+          "end": 15.856
+        },
+        {
+          "text": "后来的标准 Transformer 让整句话并行计算，速度起飞，",
+          "start": 15.856,
+          "end": 21.06
+        },
+        {
+          "text": "但层数被死死固定，在字符串复制、多步逻辑和长度外推等算法任务上，反而败给了 RNN。",
+          "start": 21.06,
+          "end": 29.604
+        }
+      ],
+      "fullScript": "欢迎来到 Loop 架构系列第一集，今天我们专门拆解 2018 年的奠基之作：Universal Transformers。早期 RNN 像逐字读书，虽然能靠循环反复推导，却必须排队串行、训练极慢；后来的标准 Transformer 让整句话并行计算，速度起飞，但层数被死死固定，在字符串复制、多步逻辑和长度外推等算法任务上，反而败给了 RNN。"
+    },
+    {
+      "id": 2,
+      "badge": "02 / 05",
+      "title": "核心一：横向并行 × 纵向循环（权重共享）",
+      "audioFile": "./media/seg_02.mp3",
+      "start": 30.054,
+      "duration": 28.38,
+      "lines": [
+        {
+          "text": "Google Brain 提出的 Universal Transformer 把两者的优点合二为一：",
+          "start": 0.0,
+          "end": 5.492
+        },
+        {
+          "text": "横向依然让所有词同时做自注意力保持并行，纵向不再堆叠几十个独立层，",
+          "start": 5.492,
+          "end": 12.232
+        },
+        {
+          "text": "而是把同一个共享参数的 Transformer 模块反复循环执行 T 轮，每轮同时精炼所有词的表示。",
+          "start": 12.232,
+          "end": 20.052
+        },
+        {
+          "text": "进入每一轮前，都会叠加位置编码和步数编码，让模型既知道词在哪，也知道正在第几轮思考。",
+          "start": 20.052,
+          "end": 28.38
+        }
+      ],
+      "fullScript": "Google Brain 提出的 Universal Transformer 把两者的优点合二为一：横向依然让所有词同时做自注意力保持并行，纵向不再堆叠几十个独立层，而是把同一个共享参数的 Transformer 模块反复循环执行 T 轮，每轮同时精炼所有词的表示。进入每一轮前，都会叠加位置编码和步数编码，让模型既知道词在哪，也知道正在第几轮思考。"
+    },
+    {
+      "id": 3,
+      "badge": "03 / 05",
+      "title": "核心二：ACT 动态早退，难词多想几轮",
+      "audioFile": "./media/seg_03.mp3",
+      "start": 58.884,
+      "duration": 28.212,
+      "lines": [
+        {
+          "text": "如果所有词都死板地循环同样多轮，还是太浪费算力，所以论文引入了自适应计算时间 ACT。",
+          "start": 0.0,
+          "end": 8.252
+        },
+        {
+          "text": "看这句经典例子：I arrived at the bank after crossing the river。",
+          "start": 8.252,
+          "end": 13.528
+        },
+        {
+          "text": "像 I 和 the 这种简单词，循环一轮置信度就达标，立刻早退停机；",
+          "start": 13.528,
+          "end": 19.596
+        },
+        {
+          "text": "但歧义词 bank 会继续循环，通过注意力反复关联后面的 river 和 crossing，直到锁定河岸语义才停下来。",
+          "start": 19.596,
+          "end": 28.212
+        }
+      ],
+      "fullScript": "如果所有词都死板地循环同样多轮，还是太浪费算力，所以论文引入了自适应计算时间 ACT。看这句经典例子：I arrived at the bank after crossing the river。像 I 和 the 这种简单词，循环一轮置信度就达标，立刻早退停机；但歧义词 bank 会继续循环，通过注意力反复关联后面的 river 和 crossing，直到锁定河岸语义才停下来。"
+    },
+    {
+      "id": 4,
+      "badge": "04 / 05",
+      "title": "论文真实指标与消融：WMT14 / bAbI / LAMBADA / 外推",
+      "audioFile": "./media/seg_04.mp3",
+      "start": 87.546,
+      "duration": 55.884,
+      "lines": [
+        {
+          "text": "理论说完看实打实的论文成绩单：在 WMT14 英德翻译上，同等参数量下 Universal Transformer 拿了 28.9 的 BLEU，稳赢标准版 28.0。",
+          "start": 0.0,
+          "end": 11.9
+        },
+        {
+          "text": "更惊人的是多步逻辑 bAbI 问答：标准 Transformer 错误率高达 22.1%，挂掉一半以上任务；而 UT 加上 ACT 后错误率暴降到 0.29%，二十项全通关！",
+          "start": 11.9,
+          "end": 25.936
+        },
+        {
+          "text": "在长程语境 LAMBADA 上，标准版困惑度飙到 7321 直接崩溃，UT 压低到 142 刷新 SOTA；而且消融对比显示，动态早退 ACT 比固定循环 6 步的 319 还要低一半多。",
+          "start": 25.936,
+          "end": 41.94
+        },
+        {
+          "text": "最后在训练长度 40、直接测试 400 的十倍长度外推题里，反转字符串准确率从标准版的 13% 飙升到 96%，证明循环结构真的学到了通用规则。",
+          "start": 41.94,
+          "end": 55.884
+        }
+      ],
+      "fullScript": "理论说完看实打实的论文成绩单：在 WMT14 英德翻译上，同等参数量下 Universal Transformer 拿了 28.9 的 BLEU，稳赢标准版 28.0。更惊人的是多步逻辑 bAbI 问答：标准 Transformer 错误率高达 22.1%，挂掉一半以上任务；而 UT 加上 ACT 后错误率暴降到 0.29%，二十项全通关！在长程语境 LAMBADA 上，标准版困惑度飙到 7321 直接崩溃，UT 压低到 142 刷新 SOTA；而且消融对比显示，动态早退 ACT 比固定循环 6 步的 319 还要低一半多。最后在训练长度 40、直接测试 400 的十倍长度外推题里，反转字符串准确率从标准版的 13% 飙升到 96%，证明循环结构真的学到了通用规则。"
+    },
+    {
+      "id": 5,
+      "badge": "05 / 05",
+      "title": "EP.01 小结：记住这三个关键词",
+      "audioFile": "./media/seg_05.mp3",
+      "start": 143.88,
+      "duration": 22.336,
+      "lines": [
+        {
+          "text": "用三个关键词总结本集 Universal Transformers：横向并行、纵向循环、动态早退。",
+          "start": 0.0,
+          "end": 7.796
+        },
+        {
+          "text": "它用共享权重打开了沿深度反复思考的大门，也是整个 Loop Model 思想的起点。",
+          "start": 7.796,
+          "end": 14.608
+        },
+        {
+          "text": "你可以切到旁边的互动课件亲手点词体验 ACT，下一集我们再看现代架构如何把它规模化。",
+          "start": 14.608,
+          "end": 22.336
+        }
+      ],
+      "fullScript": "用三个关键词总结本集 Universal Transformers：横向并行、纵向循环、动态早退。它用共享权重打开了沿深度反复思考的大门，也是整个 Loop Model 思想的起点。你可以切到旁边的互动课件亲手点词体验 ACT，下一集我们再看现代架构如何把它规模化。"
+    }
+  ]
+}
