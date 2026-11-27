@@ -7,7 +7,7 @@
   <meta name="description" content="系统梳理 Looped Transformer / LoopLM / Recurrent Depth 架构、缩放律、残差连接、隐式 CoT、KV 推理工程与 82 集双模中文视频精讲。" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Loop Language Models · 2026 Research Atlas" />
-  <meta property="og:description" content="82 集 1080p 中文视频 + 互动矢量分镜、78 篇精选论文、交互式算力/KV 实验室与 FLA 19 个月一线社区脉络。" />
+  <meta property="og:description" content="82 集 1080p 中文视频 + 互动矢量分镜、79 篇精选论文、交互式算力/KV 实验室与 FLA 19 个月一线社区脉络。" />
   <meta property="og:url" content="https://zaychikliu.github.io/loop-lm-atlas/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090B'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23F2724B' stroke-width='2.6' stroke-dasharray='38 14'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%2360A5FA'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1506,7 +1506,7 @@
             <div class="kpi-label">1080p MP4 + 互动分镜</div>
           </div>
           <div class="kpi-box">
-            <div class="kpi-num" id="kpi-papers">78</div>
+            <div class="kpi-num" id="kpi-papers">79</div>
             <div class="kpi-label">核心必读论文（9 大轨道）</div>
           </div>
           <div class="kpi-box">
@@ -2008,6 +2008,12 @@
         title: "智谱发布 GLM-5.4",
         body: "首次将 Loop Transformer 推向 ~750B 商业旗舰体量（28 层循环 2 轮），结合跨轮 KV 共享与门控渐进更新，对标 2T–3T 级能力。",
         hot: true
+      },
+      {
+        date: "2026.11.25",
+        title: "MoLT (Mixture-of-Loops Transformer)",
+        body: "华科 HUSTVL × ByteDance Seed 提出 MoLA 跨轮 KV 记忆池与 U-MoLT：700M 预训练达 1.7× CE token 效率，3B MoE 10 任务均分 +2.1pp，MoL-Hybrid-2 推理延迟追平非循环 OLMo3（996.6 vs 1000.6 ms）。",
+        hot: true
       }
     ];
 
@@ -2135,7 +2141,7 @@
       { id: "p-fla-loopvit", cat: "07 动力学机理、不动点与跨模态", title: "LoopViT: Scaling Visual ARC with Looped Transformers", authors: "Wen-Jie Shu, Xuerui Qiu, Rui-Jie Zhu", year: "2026.02", arxiv: "2602.02156", sprint: false, fla: true, zotero: true, epId: "ep66", desc: "将 Ouro 同团队的循环思路扩展至视觉 ARC 推理任务，验证共享权重迭代对网格空间推理的泛化增益。" },
       { id: "p-fla-elt", cat: "07 动力学机理、不动点与跨模态", title: "ELT: Elastic Looped Transformers for Visual Generation", authors: "Sahil Goyal, Swayam Agrawal, Gautham Govind Anil", year: "2026.04", arxiv: "2604.09168", sprint: false, fla: true, zotero: true, epId: "ep67", desc: "面向视觉生成任务的弹性循环 Transformer，按生成复杂程度自适应切换循环深度。" },
 
-      // 08 推理加速、并行解码与 KV 压缩 (11)
+      // 08 推理加速、并行解码与 KV 压缩 (12)
       { id: "p-plt", cat: "08 推理加速、并行解码与 KV 压缩", title: "Parallel Loop Transformer for Efficient Test-Time Computation Scaling", authors: "Bohong Wu, Mengzhao Chen, Xiang Luo · ByteDance Seed", year: "2025.10", arxiv: "2510.24824", sprint: true, fla: true, zotero: true, epId: "ep68", desc: "提出跨循环并行（Cross-Loop Parallelism）让相邻 Token 的不同循环轮次并行计算，配合首轮 KV 共享与 G-SWA，把延迟拉近标准非循环模型。" },
       { id: "p-infuseloop", cat: "08 推理加速、并行解码与 KV 压缩", title: "InfuseLoop: Cross-Trajectory Latent Injection for Scalable Parallel Looped Transformers", authors: "Zhaofeng Sun et al.", year: "2026.11", arxiv: "2611.22426", sprint: false, zotero: true, epId: "ep69", desc: "用轻量 Attention Residuals 聚合因果可用的跨轨迹隐状态，消除原生 PLT 训练尖峰并扩至 8 轮（相对原生 PLT 降 PPL 3.4%–17.1%、解码开销 +0.3%；相对非循环基线为 +23.3%）。" },
       { id: "p-melt", cat: "08 推理加速、并行解码与 KV 压缩", title: "MELT: Memory-Efficient Looped Transformer: Decoupling Compute from Memory in Looped Language Models", authors: "Victor Conchello Vendrell et al.", year: "2026.05", arxiv: "2605.07721", sprint: true, fla: true, zotero: true, epId: "ep70", desc: "每层仅存一份跨循环共享的 KV Cache + 门控动态更新与局部小滑窗，在 Ouro 权重上将 KV 显存砍掉约 4 倍，实现深度与显存解耦。" },
@@ -2146,7 +2152,8 @@
       { id: "p-flashloop", cat: "08 推理加速、并行解码与 KV 压缩", title: "FlashLoop: Fast and Memory-Efficient Looped Transformers via Lazy Updates", authors: "Wanqi Yang et al.", year: "2026.09", arxiv: "2609.29812", sprint: false, zotero: true, epId: "ep75", desc: "免训练推理加速（惰性更新、Token 稀疏更新、KV 残差量化与 loop-sink 分析）：所测设置最高实现 1.64× 端到端加速与 6× KV 显存压缩。" },
       { id: "p-loopkv", cat: "08 推理加速、并行解码与 KV 压缩", title: "LoopKV: Loop-Aware KV Cache Compression for Serving Looped Transformers", authors: "Tianle Zhou et al.", year: "2026.11", arxiv: "2611.04137", sprint: false, zotero: true, epId: "ep76", desc: "离线剖析各 (loop, layer) 单元格敏感度并分配 4-bit / 2-bit 或末轮复用，解码时按位宽选择性取位，配备 vLLM 融合算子。" },
       { id: "p-loopvq", cat: "08 推理加速、并行解码与 KV 压缩", title: "LoopVQ: Sub 1-bit KV Cache Quantization for Looped Transformers", authors: "Minsoo Cheong & Yoo", year: "2026.11", arxiv: "2611.05304", sprint: false, zotero: true, epId: "ep77", desc: "跨多轮循环通道联合做 sub-1-bit 向量量化，大幅压缩内存占用并提升 Decode 吞吐。" },
-      { id: "p-loopcache", cat: "08 推理加速、并行解码与 KV 压缩", title: "LoopCache: Accelerating Long-Context Self-Speculative Decoding for Looped Transformers", authors: "Zizhuo Fu et al.", year: "2026.11", arxiv: "2611.24301", sprint: false, zotero: true, epId: "ep78", desc: "以置信度引导中间循环做动态草稿更新 + 循环 KV 轮转策略，加速长上下文自投机解码。" }
+      { id: "p-loopcache", cat: "08 推理加速、并行解码与 KV 压缩", title: "LoopCache: Accelerating Long-Context Self-Speculative Decoding for Looped Transformers", authors: "Zizhuo Fu et al.", year: "2026.11", arxiv: "2611.24301", sprint: false, zotero: true, epId: "ep78", desc: "以置信度引导中间循环做动态草稿更新 + 循环 KV 轮转策略，加速长上下文自投机解码。" },
+      { id: "p-molt", cat: "08 推理加速、并行解码与 KV 压缩", title: "MoLT: Mixture-of-Loops Transformer", authors: "Lianghui Zhu, Shijie Wang, Xinggang Wang, Jinze Bai, Bo Wang, Xiang Bai · HUSTVL & ByteDance Seed", year: "2026.11", arxiv: "2611.34923", sprint: false, zotero: true, desc: "提出 Mixture-of-Loops Attention (MoLA) 将 KV 作为跨深度/跨轮次记忆池，区分 MoLT-R、消除同位置跨轮依赖的 MoLT-KV（配合 loop forcing 并行训练与单次遍历 MoL 解码）及跳过冗余解码器的 U-MoLT；400B 预训练在 700M 达 1.7× CE token 效率，3B MoE 降 10 域 PPL 0.75 / 升均分 2.1pp，100B 续训 Qwen3.5-0.8B 达 1.4× 均值效率，S 尺寸推理延迟 996.6 vs 1000.6 ms 追平非循环 OLMo3。" }
     ];
 
     const BLOGS_DATA = [
@@ -2439,7 +2446,8 @@
       { id: "r-fla-loopcoder", name: "csjianyang/loopcoder", tag: "FLA 追踪 · 代码循环架构", url: "https://github.com/csjianyang/loopcoder", sprint: false, desc: "专注于代码生成任务的循环 Transformer 架构实现与评测参考。" },
       { id: "r-fla-shd", name: "Tencent/Sequential-Hidden-Decoding", tag: "FLA 追踪 · 隐态串行解码 (WeLM)", url: "https://github.com/Tencent/Sequential-Hidden-Decoding", sprint: false, desc: "腾讯开源 Hidden Decoding 源码与演示权重（WeLM-HD4 80B/617B 实验结果见独立论文 2607.08186）。" },
       { id: "r-fla-core", name: "fla-org/flash-linear-attention & kyegomez/openmythos", tag: "AttnRes 算子基建 / 投机复现", url: "https://github.com/fla-org/flash-linear-attention", extraUrl: "https://github.com/kyegomez/openmythos", extraLabel: "kyegomez/openmythos", sprint: false, desc: "前者是 FLA 社区核心算子库（含 AttnRes 高效支持）；后者为非官方社区实验复现参考仓库。" },
-      { id: "r-fla-nocot", name: "neelnanda-io/nocot-bench", tag: "FLA 追踪 · 无 CoT 隐式推理基准", url: "https://github.com/neelnanda-io/nocot-bench", sprint: false, desc: "Neel Nanda 团队推出的无明文思维链推理评测集，用于直接检验模型在隐状态空间内部的深度推演极限。" }
+      { id: "r-fla-nocot", name: "neelnanda-io/nocot-bench", tag: "FLA 追踪 · 无 CoT 隐式推理基准", url: "https://github.com/neelnanda-io/nocot-bench", sprint: false, desc: "Neel Nanda 团队推出的无明文思维链推理评测集，用于直接检验模型在隐状态空间内部的深度推演极限。" },
+      { id: "r-molt", name: "hustvl/MoLT", tag: "MoLA 跨轮 KV 记忆 · U-MoLT", url: "https://github.com/hustvl/MoLT", sprint: false, desc: "华科 HUSTVL × ByteDance Seed 开源的 Mixture-of-Loops Transformer (2611.34923) 官方代码库，包含 MoLT-R / MoLT-KV / U-MoLT 与 MoL 推理实现。" }
     ];
 
     const VOICES_DATA = [
@@ -2745,7 +2753,7 @@
       const spBtn = document.getElementById("paper-sprint-btn");
       if (spBtn) spBtn.textContent = `⚡ 仅看 ${spPapers} 篇速通`;
       const zotBtn = document.getElementById("paper-zotero-btn");
-      if (zotBtn) zotBtn.textContent = `🎬 仅看配视频 (${PAPERS_DATA.filter(p => p.zotero).length})`;
+      if (zotBtn) zotBtn.textContent = `🎬 仅看配视频 (${PAPERS_DATA.filter(p => p.epId).length})`;
 
       // Section counts
       const stageIds = STAGES_DATA.flatMap(s => s.items.map(i => i.id));
@@ -3073,7 +3081,7 @@
       const filtered = PAPERS_DATA.filter(p => {
         if (state.sprintOnly && !p.sprint) return false;
         if (state.paperFlaOnly && !p.fla) return false;
-        if (state.paperZoteroOnly && !p.zotero) return false;
+        if (state.paperZoteroOnly && !p.epId) return false;
         if (state.paperCat !== "全部" && p.cat !== state.paperCat) return false;
         if (state.paperUnreadOnly && progress[p.id]) return false;
         if (q) {
