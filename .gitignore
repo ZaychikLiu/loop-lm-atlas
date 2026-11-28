@@ -1,4 +1,7 @@
 __pycache__/
 *.py[cod]
 *.tmp
+*.v2tmp.mp4
 .DS_Store
+scripts/_pdf_figs_cache/
+scripts/_v2_build_state.json
